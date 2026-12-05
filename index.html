@@ -196,6 +196,11 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .seg label { text-align: center; padding: 11px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--void); font-family: var(--label); font-weight: 800; letter-spacing: .1em; font-size: 15px; color: var(--ink); cursor: pointer; }
 .seg input:checked + label { border-color: var(--volt); color: var(--volt); box-shadow: 0 0 0 1px var(--volt), 0 0 18px rgba(125,255,60,.25); }
 .seg input:focus-visible + label { outline: 2px solid var(--volt); outline-offset: 2px; }
+.seg.seg-room { grid-template-columns: 1fr 1fr; }
+.seg-room label { display: grid; gap: 3px; padding: 11px 8px; }
+.seg-room label small { font-family: var(--body); font-weight: 600; letter-spacing: 0; font-size: 13px; color: var(--mute); }
+.seg-room input:checked + label small { color: var(--ink); }
+#room-field[hidden] { display: none; }
 @media (max-width: 520px) { form { grid-template-columns: 1fr; } .seg { grid-template-columns: 1fr 1fr; } }
 .preview { background: #0b1a0e; border: 1px solid rgba(125,255,60,.35); border-radius: 16px; padding: 18px; font-size: 16px; white-space: pre-wrap; line-height: 1.55; color: #dfffd2; min-height: 150px; }
 .preview-head { font-family: var(--label); font-weight: 800; letter-spacing: .2em; font-size: 13px; color: var(--volt); margin-bottom: 10px; }
@@ -408,6 +413,13 @@ footer .brand img { width: 42px; height: auto; }
                 <input type="radio" name="game" id="g-ev" value="Event / private booking"><label for="g-ev">Event</label>
               </div>
             </div>
+            <div class="field full" id="room-field">
+              <span class="field-label" style="font-family:var(--label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mute)">Room</span>
+              <div class="seg seg-room" role="radiogroup" aria-label="Room">
+                <input type="radio" name="room" id="r-a" value="Lounge" checked><label for="r-a"><span id="r-a-name">Lounge</span><small id="r-a-sub">Rs 10/min</small></label>
+                <input type="radio" name="room" id="r-b" value="Executive Room (private)"><label for="r-b"><span id="r-b-name">Executive Room</span><small id="r-b-sub">Private · Rs 15/min</small></label>
+              </div>
+            </div>
             <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="e.g. Ali" autocomplete="name"></div>
             <div class="field"><label for="f-players">Players</label>
               <select id="f-players"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7–10</option><option>10+</option></select>
@@ -503,12 +515,33 @@ footer .brand img { width: 42px; height: auto; }
     if (!v) return 'any time';
     var p = v.split(':'), h = +p[0], m = p[1]; var ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + m + ' ' + ap;
   }
+  var ROOMS = {
+    'Snooker': [['Lounge', 'Lounge', 'Rs 10/min'], ['Executive Room (private)', 'Executive Room', 'Private · Rs 15/min']],
+    'PS5': [['Combo Room (shared)', 'Combo Room', 'Shared · Rs 1,000/hr'], ['Executive Room (private)', 'Executive Room', 'Private · Rs 1,200/hr']]
+  };
+  var roomField = document.getElementById('room-field'), lastGame = null;
+  function syncRooms(game) {
+    var r = ROOMS[game];
+    roomField.hidden = !r;
+    if (!r || game === lastGame) { lastGame = game; return; }
+    lastGame = game;
+    ['a', 'b'].forEach(function (k, i) {
+      var inp = document.getElementById('r-' + k);
+      inp.value = r[i][0];
+      document.getElementById('r-' + k + '-name').textContent = r[i][1];
+      document.getElementById('r-' + k + '-sub').textContent = r[i][2];
+    });
+    document.getElementById('r-a').checked = true;
+  }
   function msg() {
     var game = (f.querySelector('input[name=game]:checked') || {}).value || 'Snooker';
+    syncRooms(game);
+    var room = ROOMS[game] ? ((f.querySelector('input[name=room]:checked') || {}).value || '') : '';
     var name = document.getElementById('f-name').value.trim();
     var players = document.getElementById('f-players').value;
     var t = 'Hi Hungama! ' + (name ? "I'm " + name + '. ' : '') + "I'd like to book:\n\n" +
       'Game: ' + game + '\n' +
+      (room ? 'Room: ' + room + '\n' : '') +
       'Players: ' + players + '\n' +
       'Day: ' + fmtDate(dateIn.value) + '\n' +
       'Time: ' + fmtTime(document.getElementById('f-time').value) + '\n\n' +
