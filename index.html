@@ -202,6 +202,19 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .book-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .small { font-size: 14px; color: var(--mute); margin-top: 12px; }
 
+/* payment */
+.pay { background: var(--void); border: 1px solid rgba(184,77,255,.45); border-radius: 16px; padding: 18px; margin-bottom: 18px; box-shadow: 0 0 24px rgba(184,77,255,.12); }
+.pay-head { font-family: var(--label); font-weight: 800; letter-spacing: .2em; font-size: 13px; color: var(--violet); margin-bottom: 12px; }
+.pay-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: baseline; }
+.pay-grid small { font-family: var(--label); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--mute); }
+.pay-grid span { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+.pay-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pay-acc b { font-size: 22px; letter-spacing: .08em; color: var(--volt); }
+.pay-copy { font: 700 13px var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.pay-copy:hover, .pay-copy:focus-visible { border-color: var(--volt); color: var(--volt); outline: none; }
+.pay-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: #e9dcff; }
+.pay-note svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; color: var(--volt); }
+
 /* faq + visit */
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
 @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
@@ -354,7 +367,7 @@ footer .brand img { width: 42px; height: auto; }
       </div>
       <div class="steps">
         <div class="step"><span class="num">01</span><h3>Pick your game</h3><p>Snooker, PS5 or PC. Come solo, bring a friend or bring the whole squad.</p></div>
-        <div class="step"><span class="num">02</span><h3>Book on WhatsApp</h3><p>Send your day, time and number of players. The team confirms your slot in the chat.</p></div>
+        <div class="step"><span class="num">02</span><h3>Book on WhatsApp</h3><p>Send your day, time and number of players, with a screenshot of your bank transfer. The team confirms your slot in the chat.</p></div>
         <div class="step"><span class="num">03</span><h3>Walk in and play</h3><p>Your table, console or cabin is ready when you arrive. Cues, controllers and setups included.</p></div>
       </div>
     </div>
@@ -384,7 +397,7 @@ footer .brand img { width: 42px; height: auto; }
         <div>
           <span class="label">Book on WhatsApp</span>
           <h2 id="book-title" style="margin:16px 0 14px">Lock in your <span class="tube-v">slot.</span></h2>
-          <p class="lede" style="margin-bottom:26px">Fill this in and we'll write the WhatsApp message for you. Send it, and the team confirms your booking.</p>
+          <p class="lede" style="margin-bottom:26px">Fill this in and we'll write the WhatsApp message for you. Pay by bank transfer, send the message with your transfer screenshot, and the team confirms your booking.</p>
           <form id="bk" novalidate>
             <div class="field full">
               <span class="field-label" style="font-family:var(--label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mute)">Game</span>
@@ -404,6 +417,15 @@ footer .brand img { width: 42px; height: auto; }
           </form>
         </div>
         <div>
+          <div class="pay" aria-labelledby="pay-title">
+            <div class="pay-head" id="pay-title">PAY &amp; CONFIRM</div>
+            <div class="pay-grid">
+              <small>Bank</small><span>UBL</span>
+              <small>Title</small><span>Hungama Gaming Zone</span>
+              <small>Account</small><span class="pay-acc"><b id="acc-no">423780756</b><button class="pay-copy" type="button" id="copy-acc" aria-label="Copy account number">Copy</button></span>
+            </div>
+            <p class="pay-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg><span>Transfer the amount to this account, then <strong>attach a screenshot of the transfer</strong> when you send your booking message on WhatsApp.</span></p>
+          </div>
           <div class="preview-head">YOUR MESSAGE</div>
           <div class="preview" id="pv" aria-live="polite"></div>
           <div class="book-actions">
@@ -413,7 +435,7 @@ footer .brand img { width: 42px; height: auto; }
             </a>
             <button class="btn btn-ghost" type="button" id="copy">Copy message</button>
           </div>
-          <p class="small">WhatsApp: 0322 2134 222. Bookings are confirmed by the Hungama team in the chat.</p>
+          <p class="small">WhatsApp: 03 222 134 222. Remember to attach your transfer screenshot. Bookings are confirmed by the Hungama team in the chat.</p>
         </div>
       </div>
     </div>
@@ -426,7 +448,7 @@ footer .brand img { width: 42px; height: auto; }
           <span class="label">Good to know</span>
           <h2 id="visit-title">Questions, <span class="tube-g">answered.</span></h2>
         </div>
-        <details open><summary>How do I book?</summary><p>Use the booking form above or message us on WhatsApp at 0322 2134 222 with your game, day, time and number of players. The team confirms your slot in the chat.</p></details>
+        <details open><summary>How do I book?</summary><p>Use the booking form above or message us on WhatsApp at 03 222 134 222 with your game, day, time and number of players. Transfer the amount to our UBL account (Hungama Gaming Zone, 423780756) and attach the transfer screenshot to your message. The team confirms your slot in the chat.</p></details>
         <details><summary>What are the rates?</summary><p>Rates depend on the game and your group size. Message us on WhatsApp and we'll send you the current rate card.</p></details>
         <details><summary>Can I book the whole place?</summary><p>Yes. For birthdays, tournaments and team outings, send us your date and headcount and we'll put a package together.</p></details>
         <details><summary>Where exactly are you?</summary><p>We're in Karachi. Tap "Send me the location" and we'll drop the map pin straight into your WhatsApp.</p></details>
@@ -434,7 +456,7 @@ footer .brand img { width: 42px; height: auto; }
       </div>
       <aside class="visit" aria-label="Contact details">
         <img src="img/logo.png" alt="Hungama Gaming Zone logo" style="width:150px">
-        <div class="row"><small>WhatsApp &amp; call</small><a href="https://wa.me/923222134222" target="_blank" rel="noopener">0322 2134 222</a></div>
+        <div class="row"><small>WhatsApp &amp; call</small><a href="https://wa.me/923222134222" target="_blank" rel="noopener">03 222 134 222</a></div>
         <div class="row"><small>Email</small><a href="mailto:hungamagamingzone@gmail.com">hungamagamingzone@gmail.com</a></div>
         <div class="row"><small>Location</small><span>Karachi, Pakistan</span></div>
         <a class="btn btn-volt" style="justify-content:center" href="https://wa.me/923222134222?text=Hi%20Hungama!%20Please%20send%20me%20your%20location%20pin%20and%20today%27s%20timings." target="_blank" rel="noopener">Send me the location</a>
@@ -490,7 +512,8 @@ footer .brand img { width: 42px; height: auto; }
       'Players: ' + players + '\n' +
       'Day: ' + fmtDate(dateIn.value) + '\n' +
       'Time: ' + fmtTime(document.getElementById('f-time').value) + '\n\n' +
-      'Please confirm availability and rates. Thanks!';
+      'Payment: transferred to UBL account 423780756 (Hungama Gaming Zone). Screenshot attached.\n\n' +
+      'Please confirm my booking. Thanks!';
     return t;
   }
   function update() { var t = msg(); pv.textContent = t; send.href = 'https://wa.me/923222134222?text=' + encodeURIComponent(t); }
@@ -505,6 +528,11 @@ footer .brand img { width: 42px; height: auto; }
     try {
       navigator.clipboard.writeText(t).then(function () { say('Message copied. Paste it into WhatsApp.'); }, function () { say('Copy was blocked here. Select the message and copy it.'); });
     } catch (e) { say('Copy was blocked here. Select the message and copy it.'); }
+  });
+  document.getElementById('copy-acc').addEventListener('click', function () {
+    try {
+      navigator.clipboard.writeText('423780756').then(function () { say('Account number copied.'); }, function () { say('Copy was blocked here. Account: 423780756'); });
+    } catch (e) { say('Copy was blocked here. Account: 423780756'); }
   });
 })();
 </script>
