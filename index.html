@@ -200,6 +200,12 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .seg-room label { display: grid; gap: 3px; padding: 11px 8px; }
 .seg-room label small { font-family: var(--body); font-weight: 600; letter-spacing: 0; font-size: 13px; color: var(--mute); }
 .seg-room input:checked + label small { color: var(--ink); }
+.req { color: #ff5c8a; }
+.err { display: none; margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #ff5c8a; }
+.field.bad .err { display: block; }
+.field.bad input, .field.bad select, .field.bad .seg label { border-color: #ff5c8a; }
+.field select:invalid { color: var(--mute); }
+.btn.is-off { opacity: .55; }
 #room-field[hidden] { display: none; }
 @media (max-width: 520px) { form { grid-template-columns: 1fr; } .seg { grid-template-columns: 1fr 1fr; } }
 .preview { background: #0b1a0e; border: 1px solid rgba(125,255,60,.35); border-radius: 16px; padding: 18px; font-size: 16px; white-space: pre-wrap; line-height: 1.55; color: #dfffd2; min-height: 150px; }
@@ -405,27 +411,31 @@ footer .brand img { width: 42px; height: auto; }
           <p class="lede" style="margin-bottom:26px">Fill this in and we'll write the WhatsApp message for you. Pay by bank transfer, send the message with your transfer screenshot, and the team confirms your booking.</p>
           <form id="bk" novalidate>
             <div class="field full">
-              <span class="field-label" style="font-family:var(--label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mute)">Game</span>
-              <div class="seg" role="radiogroup" aria-label="Game">
-                <input type="radio" name="game" id="g-sn" value="Snooker" checked><label for="g-sn">Snooker</label>
+              <span class="field-label" style="font-family:var(--label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mute)">Game <span class="req" aria-hidden="true">*</span></span>
+              <div class="seg" role="radiogroup" aria-label="Game" aria-required="true" id="game-seg">
+                <input type="radio" name="game" id="g-sn" value="Snooker"><label for="g-sn">Snooker</label>
                 <input type="radio" name="game" id="g-ps" value="PS5"><label for="g-ps">PS5</label>
                 <input type="radio" name="game" id="g-pc" value="PC Gaming"><label for="g-pc">PC</label>
                 <input type="radio" name="game" id="g-ev" value="Event / private booking"><label for="g-ev">Event</label>
               </div>
+              <p class="err" id="err-game">Choose a game.</p>
             </div>
-            <div class="field full" id="room-field">
-              <span class="field-label" style="font-family:var(--label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mute)">Room</span>
-              <div class="seg seg-room" role="radiogroup" aria-label="Room">
-                <input type="radio" name="room" id="r-a" value="Lounge" checked><label for="r-a"><span id="r-a-name">Lounge</span><small id="r-a-sub">Rs 10/min</small></label>
+            <div class="field full" id="room-field" hidden>
+              <span class="field-label" style="font-family:var(--label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mute)">Room <span class="req" aria-hidden="true">*</span></span>
+              <div class="seg seg-room" role="radiogroup" aria-label="Room" aria-required="true" id="room-seg">
+                <input type="radio" name="room" id="r-a" value="Lounge"><label for="r-a"><span id="r-a-name">Lounge</span><small id="r-a-sub">Rs 10/min</small></label>
                 <input type="radio" name="room" id="r-b" value="Executive Room (private)"><label for="r-b"><span id="r-b-name">Executive Room</span><small id="r-b-sub">Private · Rs 15/min</small></label>
               </div>
+              <p class="err" id="err-room">Choose a room.</p>
             </div>
-            <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="e.g. Ali" autocomplete="name"></div>
-            <div class="field"><label for="f-players">Players</label>
-              <select id="f-players"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7–10</option><option>10+</option></select>
+            <div class="field"><label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="f-name" type="text" placeholder="e.g. Ali" autocomplete="name" required aria-describedby="err-name"><p class="err" id="err-name">Enter your name.</p></div>
+            <div class="field"><label for="f-players">Players <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-players" required aria-describedby="err-players"><option value="" selected disabled>Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7–10</option><option>10+</option></select>
+              <p class="err" id="err-players">Select number of players.</p>
             </div>
-            <div class="field"><label for="f-date">Day</label><input id="f-date" type="date"></div>
-            <div class="field"><label for="f-time">Time</label><input id="f-time" type="time" value="19:00"></div>
+            <div class="field"><label for="f-date">Day <span class="req" aria-hidden="true">*</span></label><input id="f-date" type="date" required aria-describedby="err-date"><p class="err" id="err-date">Pick a day (today or later).</p></div>
+            <div class="field"><label for="f-time">Time <span class="req" aria-hidden="true">*</span></label><input id="f-time" type="time" required aria-describedby="err-time"><p class="err" id="err-time">Pick a time.</p></div>
+            <p class="small" style="grid-column:1/-1;margin-top:0"><span class="req">*</span> All fields are required.</p>
           </form>
         </div>
         <div>
@@ -506,13 +516,14 @@ footer .brand img { width: 42px; height: auto; }
   // booking builder -> WhatsApp message
   var f = document.getElementById('bk'), pv = document.getElementById('pv'), send = document.getElementById('send');
   var dateIn = document.getElementById('f-date');
-  try { var d = new Date(); d.setDate(d.getDate() + 1); dateIn.value = d.toISOString().slice(0, 10); } catch (e) {}
+  function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  try { dateIn.min = today(); } catch (e) {}
   function fmtDate(v) {
-    if (!v) return 'any day';
+    if (!v) return '—';
     try { return new Date(v + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return v; }
   }
   function fmtTime(v) {
-    if (!v) return 'any time';
+    if (!v) return '—';
     var p = v.split(':'), h = +p[0], m = p[1]; var ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + m + ' ' + ap;
   }
   var ROOMS = {
@@ -524,6 +535,7 @@ footer .brand img { width: 42px; height: auto; }
     var r = ROOMS[game];
     roomField.hidden = !r;
     if (!r || game === lastGame) { lastGame = game; return; }
+    var on = f.querySelector('input[name=room]:checked'); if (on) on.checked = false;
     lastGame = game;
     ['a', 'b'].forEach(function (k, i) {
       var inp = document.getElementById('r-' + k);
@@ -531,32 +543,66 @@ footer .brand img { width: 42px; height: auto; }
       document.getElementById('r-' + k + '-name').textContent = r[i][1];
       document.getElementById('r-' + k + '-sub').textContent = r[i][2];
     });
-    document.getElementById('r-a').checked = true;
   }
   function msg() {
-    var game = (f.querySelector('input[name=game]:checked') || {}).value || 'Snooker';
+    var game = (f.querySelector('input[name=game]:checked') || {}).value || '';
     syncRooms(game);
-    var room = ROOMS[game] ? ((f.querySelector('input[name=room]:checked') || {}).value || '') : '';
+    var room = ROOMS[game] ? ((f.querySelector('input[name=room]:checked') || {}).value || '—') : '';
     var name = document.getElementById('f-name').value.trim();
     var players = document.getElementById('f-players').value;
     var t = 'Hi Hungama! ' + (name ? "I'm " + name + '. ' : '') + "I'd like to book:\n\n" +
-      'Game: ' + game + '\n' +
+      'Game: ' + (game || '—') + '\n' +
       (room ? 'Room: ' + room + '\n' : '') +
-      'Players: ' + players + '\n' +
+      'Players: ' + (players || '—') + '\n' +
       'Day: ' + fmtDate(dateIn.value) + '\n' +
       'Time: ' + fmtTime(document.getElementById('f-time').value) + '\n\n' +
       'Payment: transferred to UBL account 423780756 (Hungama Gaming Zone). Screenshot attached.\n\n' +
       'Please confirm my booking. Thanks!';
     return t;
   }
-  function update() { var t = msg(); pv.textContent = t; send.href = 'https://wa.me/923222134222?text=' + encodeURIComponent(t); }
+  function problems() {
+    var out = [];
+    var game = (f.querySelector('input[name=game]:checked') || {}).value;
+    if (!game) out.push(['game', document.getElementById('g-sn')]);
+    if (game && ROOMS[game] && !f.querySelector('input[name=room]:checked')) out.push(['room', document.getElementById('r-a')]);
+    var nm = document.getElementById('f-name'); if (!nm.value.trim()) out.push(['name', nm]);
+    var pl = document.getElementById('f-players'); if (!pl.value) out.push(['players', pl]);
+    if (!dateIn.value || dateIn.value < today()) out.push(['date', dateIn]);
+    var tm = document.getElementById('f-time'); if (!tm.value) out.push(['time', tm]);
+    return out;
+  }
+  var tried = false;
+  function mark() {
+    var bad = problems(), keys = bad.map(function (b) { return b[0]; });
+    ['game', 'room', 'name', 'players', 'date', 'time'].forEach(function (k) {
+      var fld = document.getElementById('err-' + k).closest('.field');
+      var on = tried && keys.indexOf(k) > -1;
+      fld.classList.toggle('bad', on);
+      var inp = fld.querySelector('input:not([type=radio]), select'); if (inp) inp.setAttribute('aria-invalid', on ? 'true' : 'false');
+    });
+    send.classList.toggle('is-off', bad.length > 0); document.getElementById('copy').classList.toggle('is-off', bad.length > 0);
+    return bad;
+  }
+  function gate(e) {
+    tried = true; var bad = mark();
+    if (bad.length) {
+      if (e) e.preventDefault();
+      say('Please fill in all fields first.');
+      var el = bad[0][1]; try { el.closest('.field').scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch (x) {}
+      return false;
+    }
+    return true;
+  }
+  function update() { var t = msg(); pv.textContent = t; send.href = 'https://wa.me/923222134222?text=' + encodeURIComponent(t); mark(); }
   f.addEventListener('input', update); f.addEventListener('change', update);
+  send.addEventListener('click', function (e) { gate(e); });
   f.addEventListener('submit', function (e) { e.preventDefault(); });
   update();
 
   var toast = document.getElementById('toast'), tt;
   function say(s) { toast.textContent = s; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2200); }
   document.getElementById('copy').addEventListener('click', function () {
+    if (!gate()) return;
     var t = msg();
     try {
       navigator.clipboard.writeText(t).then(function () { say('Message copied. Paste it into WhatsApp.'); }, function () { say('Copy was blocked here. Select the message and copy it.'); });
